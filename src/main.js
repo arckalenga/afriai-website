@@ -134,7 +134,7 @@ function render() {
         <div class="programme"><div><h3>${t.programmeTitle}</h3><p>${t.programmeText}</p><small>${t.programmeStatus}</small></div><ol><li><span>01</span>${t.programme1}</li><li><span>02</span>${t.programme2}</li><li><span>03</span>${t.programme3}</li></ol></div>
       </div></section>
 
-      <section class="contact-section section-wrap" id="contact"><div class="section-kicker">${t.contactLabel}</div><div class="contact-layout"><h2>${t.contactTitle}</h2><div><p>${t.contactText}</p><a class="button button-dark" href="mailto:contact@afriai.org">${t.contactButton}<span>↗</span></a><small class="contact-note">Email: contact@afriai.org — replace with your official address if different.</small></div></div></section>
+      <section class="contact-section section-wrap" id="contact"><div class="section-kicker">${t.contactLabel}</div><div class="contact-layout"><h2>${t.contactTitle}</h2><div><p>${t.contactText}</p><span class="button button-dark contact-coming-soon">${t.contactButton}<span>↗</span></span><small class="contact-note">Les coordonnées officielles seront ajoutées prochainement. / Official contact details will be added soon.</small></div></div></section>
     </main>
     <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">A<span>i</span></span><span class="brand-name">Afri<span>AI</span><small>AFRICAN AI INITIATIVE</small></span></a><p>${t.footerLine}</p><span>© <span id="year"></span> AfriAI. ${t.rights}</span></footer>
   `
