@@ -1,153 +1,166 @@
 import './style.css'
 
-const copy = {
+const translations = {
   fr: {
-    navAbout: 'À propos', navMission: 'Notre mission', navPast: 'Nos activités', navEvent: 'Conférence 2027', navContact: 'Contact',
-    eyebrow: 'L’intelligence artificielle au service de l’Afrique',
-    heroTitle: 'Donnons aux entreprises africaines les moyens d’agir grâce à l’IA.',
-    heroText: 'AfriAI accompagne les organisations dans l’adoption de l’intelligence artificielle : des modèles adaptés aux besoins réels, des formations pratiques et des projets qui produisent un impact.',
-    explore: 'Découvrir AfriAI', nextEvent: 'Voir la prochaine conférence',
-    stat1: 'Conférence inaugurale', stat2: 'Prochaine rencontre', stat3: 'Domaines d’action',
-    aboutLabel: 'QUI NOUS SOMMES', aboutTitle: 'Une initiative congolaise tournée vers les solutions.',
-    aboutText: 'AfriAI est une initiative basée en République démocratique du Congo qui rapproche l’intelligence artificielle des entreprises, des professionnels, des institutions et des talents locaux. Nous voulons passer de la curiosité autour de l’IA à son utilisation concrète.',
-    aboutNote: 'Notre approche : comprendre les défis locaux, construire des solutions pertinentes et développer les compétences nécessaires pour les faire vivre.',
-    missionLabel: 'NOTRE MISSION', missionTitle: 'Trois leviers pour faire avancer l’adoption de l’IA.',
-    missionIntro: 'Nous transformons les opportunités offertes par l’intelligence artificielle en capacités concrètes pour les entreprises et les communautés.',
-    pillar1Title: 'Équiper les entreprises avec des modèles IA', pillar1Text: 'Aider les entreprises à intégrer et à exploiter des modèles d’intelligence artificielle pour automatiser certaines tâches, analyser leurs données et améliorer leurs décisions.',
-    pillar2Title: 'Former aux métiers et aux usages de l’IA', pillar2Text: 'Proposer des formations pratiques aux professionnels, étudiants, entrepreneurs et organisations afin de renforcer les compétences locales en intelligence artificielle.',
-    pillar3Title: 'Concevoir et réaliser des projets IA', pillar3Text: 'Développer des projets adaptés aux réalités du terrain, notamment dans les mines, l’agriculture, l’éducation, la santé, l’énergie et l’industrie.',
-    activitiesLabel: 'NOS ACTIVITÉS', activitiesTitle: 'Faire circuler les idées. Créer des connexions. Déclencher l’action.',
-    activitiesText: 'Rencontres, échanges avec les entreprises, formation et réalisation de projets : AfriAI construit un espace où les acteurs locaux peuvent découvrir l’IA et avancer ensemble.',
-    pastLabel: 'RÉTROSPECTIVE · 2026', pastTitle: 'Retour sur notre première conférence.',
-    pastText: 'La première édition a posé les bases de la communauté AfriAI et ouvert le dialogue sur les possibilités offertes par l’intelligence artificielle dans notre environnement local.',
-    galleryTitle: 'Les moments de la première édition', galleryHint: 'La galerie officielle sera publiée avec les photographies de l’événement.',
-    galleryEmpty: 'Vos photos trouveront leur place ici', galleryEmptyText: 'Ajoutez les photographies originales de la conférence 2026 au dossier public/images/ pour remplacer ces emplacements.',
-    eventLabel: 'PROCHAIN RENDEZ-VOUS', eventTitle: 'Conférence AfriAI · Deuxième édition',
-    eventThemeLabel: 'THÈME DE LA RENCONTRE', eventTheme: 'L’intelligence artificielle dans les entreprises locales : opportunités, applications et transformation.',
-    eventText: 'Une rencontre consacrée aux usages concrets de l’IA dans les organisations locales, aux défis d’adoption et aux pistes de collaboration.',
-    dateLabel: 'DATE', timeLabel: 'HORAIRE', venueLabel: 'LIEU', dateValue: 'Samedi 30 janvier 2027', timeValue: '13 h 00 – 15 h 30', venueValue: 'Auditoire de la HEMI · confirmé',
-    programmeTitle: 'Déroulement de la conférence', programmeText: 'Le programme détaillé, les intervenants et les modalités de participation seront annoncés prochainement.',
-    programme1: 'Accueil et ouverture', programme2: 'Présentations et échanges autour de l’IA en entreprise', programme3: 'Questions, réseautage et clôture',
-    programmeStatus: 'Séquences indicatives — horaires détaillés à confirmer',
-    contactLabel: 'ENTRER EN CONTACT', contactTitle: 'Construisons ensemble des solutions IA utiles.',
-    contactText: 'Vous représentez une entreprise, une institution, une université ou vous souhaitez contribuer à un projet ? Échangeons sur les possibilités de collaboration.',
-    contactButton: 'Nous contacter', footerLine: 'L’intelligence artificielle, au service des ambitions africaines.', rights: 'Tous droits réservés.',
-    location: 'République démocratique du Congo', switchLang: 'EN'
+    nav: ['Accueil','À propos','Domaines','Événements','Équipe','Actualités','Contact'],
+    eyebrow:'INITIATIVE CONGOLAISE · INTELLIGENCE ARTIFICIELLE',
+    heroTitle:'Faire de l’intelligence artificielle un moteur de progrès pour l’Afrique.',
+    heroText:'AfriAI relie la recherche, les talents et les entreprises pour transformer les défis africains en solutions concrètes grâce à l’intelligence artificielle.',
+    primary:'Découvrir AfriAI', secondary:'Conférence · 30 janvier 2027',
+    aboutKicker:'À PROPOS D’AFRIAI', aboutTitle:'Une initiative scientifique et technologique tournée vers l’impact.',
+    aboutText:'Basée en République démocratique du Congo, AfriAI promeut l’intelligence artificielle, la recherche scientifique, l’innovation technologique et la transformation numérique. Nous créons des passerelles entre chercheurs, universitaires, étudiants, ingénieurs, entrepreneurs, entreprises et institutions.',
+    visionLabel:'NOTRE VISION', vision:'Contribuer à l’émergence d’un écosystème africain de l’intelligence artificielle, capable de produire des connaissances, des compétences et des technologies adaptées aux réalités du continent.',
+    missionLabel:'NOTRE MISSION', missionTitle:'Faire passer l’IA de la connaissance à l’action.',
+    missionText:'Nous accompagnons les organisations et les talents dans l’appropriation de l’intelligence artificielle, de la formation à la conception de solutions.',
+    m1:'Modèles d’IA pour les entreprises', m1t:'Identifier, adapter et intégrer des modèles d’intelligence artificielle répondant aux besoins opérationnels des organisations.',
+    m2:'Formation et développement des compétences', m2t:'Renforcer les capacités des étudiants, professionnels, chercheurs et décideurs par des formations pratiques et accessibles.',
+    m3:'Projets et solutions fondés sur l’IA', m3t:'Concevoir et expérimenter des solutions adaptées aux enjeux industriels, économiques et sociétaux locaux.',
+    valuesTitle:'Nos valeurs', values:['Exigence scientifique','Collaboration','Innovation utile','Développement des talents','Impact local'],
+    domainsKicker:'DOMAINES D’INTERVENTION', domainsTitle:'L’IA au croisement des sciences, de l’industrie et de la société.',
+    domainsIntro:'AfriAI encourage les applications de l’intelligence artificielle dans des secteurs stratégiques pour le développement du continent.',
+    domains:['Intelligence artificielle et Machine Learning','Recherche scientifique et innovation','Industrie, mines et maintenance intelligente','Agriculture et systèmes agroalimentaires','Robotique et automatisation','Transformation numérique des entreprises','Formation et vulgarisation scientifique'],
+    domainsDesc:['Modélisation, apprentissage automatique, analyse de données et systèmes intelligents.','Recherche appliquée, prototypage, expérimentation et transfert de connaissances.','Optimisation des procédés, surveillance des équipements, sécurité et aide à la décision.','Agriculture de précision, suivi des cultures et optimisation des ressources.','Systèmes autonomes, contrôle, instrumentation et automatisation industrielle.','Modernisation des processus, valorisation des données et adoption responsable de l’IA.','Ateliers, conférences, mentorat et diffusion des connaissances scientifiques.'],
+    eventsKicker:'CONFÉRENCES ET ÉVÉNEMENTS', eventsTitle:'Créer un espace de dialogue et de collaboration.',
+    eventsIntro:'Les rencontres AfriAI rapprochent les connaissances scientifiques des réalités des entreprises et des communautés.',
+    firstEdition:'Première édition · 2026', firstTitle:'Conférence de Machine Learning appliqué',
+    firstText:'La première édition s’est tenue à l’Université de Kolwezi. Elle a réuni des participants autour de l’apprentissage automatique et de ses applications. Les photographies ci-dessous constituent les archives visuelles partagées de cette rencontre.',
+    galleryTitle:'Galerie de la première édition', galleryNote:'Photographies communiquées par l’organisation AfriAI.',
+    secondEdition:'DEUXIÈME ÉDITION · 2027', secondTitle:'Conférence AfriAI — Deuxième édition',
+    themeLabel:'THÈME SCIENTIFIQUE', theme:'L’intelligence artificielle dans les sciences de l’ingénieur : applications, innovations et perspectives pour l’industrie.',
+    eventIntro:'Une rencontre dédiée aux applications de l’intelligence artificielle dans les sciences de l’ingénieur et à leur potentiel de transformation de l’industrie.',
+    dateLabel:'DATE', date:'Samedi 30 janvier 2027', timeLabel:'HORAIRE', time:'13h00 – 15h30', venueLabel:'LIEU', venue:'Auditoire de la HEMI · lieu confirmé',
+    programmeTitle:'Programme scientifique', programmeIntro:'Le programme détaillé et les horaires des communications seront publiés après confirmation par le comité d’organisation.',
+    p1:'Accueil et ouverture officielle', p2:'Communications scientifiques et applications industrielles', p3:'Échanges avec les participants et clôture',
+    pending:'Intervenants, titres des communications et horaires détaillés : annonce à venir.',
+    participation:'Participation', participationText:'Les modalités d’inscription et les informations pratiques seront communiquées par AfriAI dès leur validation.',
+    teamKicker:'ÉQUIPE', teamTitle:'Une communauté de compétences et d’engagement.',
+    teamText:'AfriAI rassemble des personnes issues de la recherche, de l’enseignement, de l’ingénierie et du monde professionnel. Les profils officiels seront publiés après validation des noms et fonctions.',
+    teamPending:'Présentation officielle des responsables et membres prochainement.',
+    newsKicker:'ACTUALITÉS', newsTitle:'Les activités et initiatives d’AfriAI.',
+    newsText:'Retrouvez les conférences, activités scientifiques, projets technologiques, partenariats et publications de l’initiative.',
+    news1:'Retour sur la première conférence AfriAI', news1t:'Archives photographiques · 2026',
+    news2:'Deuxième conférence AfriAI', news2t:'Rendez-vous scientifique · 30 janvier 2027',
+    news3:'Formation, recherche et projets IA', news3t:'Programmes et collaborations en préparation',
+    contactKicker:'CONTACT', contactTitle:'Construisons des solutions utiles ensemble.',
+    contactText:'Entreprises, institutions, universités, chercheurs, étudiants et partenaires : AfriAI est ouvert aux échanges et aux collaborations.',
+    contactPending:'Les coordonnées officielles et le formulaire de contact seront ajoutés dès validation par l’organisation.',
+    footer:'Intelligence artificielle · Recherche · Innovation · Afrique',
+    country:'République démocratique du Congo', language:'EN', more:'En savoir plus', upcoming:'À VENIR', archive:'ARCHIVES',
+    alt1:'Intervenant présentant à la conférence AfriAI',alt2:'Photo de groupe des participants à la conférence AfriAI',alt3:'Remise de certificats de participation',alt4:'Participants tenant leurs certificats',alt5:'Intervention d’un invité',alt6:'Communication scientifique à la conférence',alt7:'Moment de la première conférence AfriAI'
   },
   en: {
-    navAbout: 'About', navMission: 'Our mission', navPast: 'Our activities', navEvent: '2027 conference', navContact: 'Contact',
-    eyebrow: 'Artificial intelligence for Africa',
-    heroTitle: 'Empowering African businesses through AI.',
-    heroText: 'AfriAI helps organisations adopt artificial intelligence through models tailored to real needs, practical training and projects designed to make an impact.',
-    explore: 'Discover AfriAI', nextEvent: 'Explore the next conference',
-    stat1: 'Inaugural conference', stat2: 'Next gathering', stat3: 'Areas of action',
-    aboutLabel: 'WHO WE ARE', aboutTitle: 'A Congolese initiative focused on practical solutions.',
-    aboutText: 'AfriAI is an initiative based in the Democratic Republic of the Congo, bringing artificial intelligence closer to businesses, professionals, institutions and local talent. We want to move beyond curiosity about AI towards meaningful, practical adoption.',
-    aboutNote: 'Our approach: understand local challenges, build relevant solutions and develop the skills needed to sustain them.',
-    missionLabel: 'OUR MISSION', missionTitle: 'Three ways to accelerate AI adoption.',
-    missionIntro: 'We turn the opportunities offered by artificial intelligence into practical capabilities for businesses and communities.',
-    pillar1Title: 'Empowering companies with AI models', pillar1Text: 'Helping companies integrate and use artificial intelligence models to automate selected tasks, analyse their data and improve decision-making.',
-    pillar2Title: 'AI training and capacity building', pillar2Text: 'Delivering practical training for professionals, students, entrepreneurs and organisations to strengthen local AI capabilities.',
-    pillar3Title: 'Building AI-powered projects', pillar3Text: 'Developing projects adapted to local realities, including mining, agriculture, education, healthcare, energy and industry.',
-    activitiesLabel: 'WHAT WE DO', activitiesTitle: 'Share ideas. Build connections. Make things happen.',
-    activitiesText: 'Conferences, business engagement, training and project delivery: AfriAI is building a space where local stakeholders can explore AI and move forward together.',
-    pastLabel: 'LOOKING BACK · 2026', pastTitle: 'Highlights from our first conference.',
-    pastText: 'The inaugural edition laid the foundations for the AfriAI community and opened conversations about the opportunities artificial intelligence can bring to our local environment.',
-    galleryTitle: 'Moments from the first edition', galleryHint: 'The official gallery will be published with photographs from the event.',
-    galleryEmpty: 'Your event photographs will appear here', galleryEmptyText: 'Add the original 2026 conference photographs to public/images/ to replace these placeholders.',
-    eventLabel: 'UPCOMING EVENT', eventTitle: 'AfriAI Conference · Second Edition',
-    eventThemeLabel: 'CONFERENCE THEME', eventTheme: 'Artificial intelligence in local businesses: opportunities, applications and transformation.',
-    eventText: 'A gathering focused on practical AI use in local organisations, adoption challenges and opportunities for collaboration.',
-    dateLabel: 'DATE', timeLabel: 'TIME', venueLabel: 'VENUE', dateValue: 'Saturday, 30 January 2027', timeValue: '1:00 PM – 3:30 PM', venueValue: 'HEMI Auditorium · confirmed',
-    programmeTitle: 'Conference outline', programmeText: 'The detailed programme, speakers and participation information will be announced soon.',
-    programme1: 'Welcome and opening', programme2: 'Presentations and discussion on AI in business', programme3: 'Questions, networking and closing',
-    programmeStatus: 'Indicative sessions — detailed timings to be confirmed',
-    contactLabel: 'GET IN TOUCH', contactTitle: 'Let’s build useful AI solutions together.',
-    contactText: 'Are you a business, institution or university, or would you like to contribute to an AI project? Let’s explore opportunities to collaborate.',
-    contactButton: 'Contact us', footerLine: 'Artificial intelligence powering African ambitions.', rights: 'All rights reserved.',
-    location: 'Democratic Republic of the Congo', switchLang: 'FR'
+    nav:['Home','About','Focus areas','Events','Team','News','Contact'],
+    eyebrow:'CONGOLESE INITIATIVE · ARTIFICIAL INTELLIGENCE',
+    heroTitle:'Making artificial intelligence a driver of progress for Africa.',
+    heroText:'AfriAI connects research, talent and business to turn African challenges into practical solutions powered by artificial intelligence.',
+    primary:'Discover AfriAI',secondary:'Conference · 30 January 2027',
+    aboutKicker:'ABOUT AFRIAI',aboutTitle:'A scientific and technology initiative focused on impact.',
+    aboutText:'Based in the Democratic Republic of the Congo, AfriAI promotes artificial intelligence, scientific research, technological innovation and digital transformation. We build bridges between researchers, academics, students, engineers, entrepreneurs, companies and institutions.',
+    visionLabel:'OUR VISION',vision:'To contribute to an African artificial intelligence ecosystem that produces knowledge, skills and technologies adapted to the realities of the continent.',
+    missionLabel:'OUR MISSION',missionTitle:'Moving AI from knowledge to action.',
+    missionText:'We support organisations and talent in adopting artificial intelligence, from training to the design and delivery of solutions.',
+    m1:'AI models for businesses',m1t:'Identify, adapt and integrate artificial intelligence models that address organisations’ operational needs.',
+    m2:'AI training and skills development',m2t:'Strengthen the capabilities of students, professionals, researchers and decision-makers through practical, accessible training.',
+    m3:'AI-powered projects and solutions',m3t:'Design and pilot solutions tailored to local industrial, economic and societal challenges.',
+    valuesTitle:'Our values',values:['Scientific rigour','Collaboration','Useful innovation','Talent development','Local impact'],
+    domainsKicker:'FOCUS AREAS',domainsTitle:'AI at the intersection of science, industry and society.',
+    domainsIntro:'AfriAI encourages artificial intelligence applications in sectors that are strategic to the continent’s development.',
+    domains:['Artificial intelligence and machine learning','Scientific research and innovation','Industry, mining and intelligent maintenance','Agriculture and food systems','Robotics and automation','Business digital transformation','Training and scientific outreach'],
+    domainsDesc:['Modelling, machine learning, data analytics and intelligent systems.','Applied research, prototyping, experimentation and knowledge transfer.','Process optimisation, equipment monitoring, safety and decision support.','Precision agriculture, crop monitoring and resource optimisation.','Autonomous systems, control, instrumentation and industrial automation.','Process modernisation, data value creation and responsible AI adoption.','Workshops, conferences, mentoring and scientific knowledge sharing.'],
+    eventsKicker:'CONFERENCES AND EVENTS',eventsTitle:'Creating space for dialogue and collaboration.',
+    eventsIntro:'AfriAI gatherings connect scientific knowledge with the realities of businesses and communities.',
+    firstEdition:'First edition · 2026',firstTitle:'Applied Machine Learning Conference',
+    firstText:'The first edition was held at the University of Kolwezi. It brought participants together around machine learning and its applications. The photographs below form the visual archive shared from this event.',
+    galleryTitle:'First edition photo gallery',galleryNote:'Photographs provided by the AfriAI organisation.',
+    secondEdition:'SECOND EDITION · 2027',secondTitle:'AfriAI Conference — Second Edition',
+    themeLabel:'SCIENTIFIC THEME',theme:'Artificial intelligence in engineering sciences: applications, innovations and perspectives for industry.',
+    eventIntro:'A gathering dedicated to artificial intelligence applications in engineering sciences and their potential to transform industry.',
+    dateLabel:'DATE',date:'Saturday, 30 January 2027',timeLabel:'TIME',time:'1:00 PM – 3:30 PM',venueLabel:'VENUE',venue:'HEMI Auditorium · venue confirmed',
+    programmeTitle:'Scientific programme',programmeIntro:'The detailed programme and presentation times will be published after confirmation by the organising committee.',
+    p1:'Welcome and official opening',p2:'Scientific presentations and industrial applications',p3:'Discussion with participants and closing',
+    pending:'Speakers, presentation titles and detailed timings: to be announced.',
+    participation:'Participation',participationText:'Registration arrangements and practical information will be shared by AfriAI once confirmed.',
+    teamKicker:'TEAM',teamTitle:'A community of expertise and commitment.',
+    teamText:'AfriAI brings together people from research, education, engineering and professional practice. Official profiles will be published once names and roles have been confirmed.',
+    teamPending:'Official presentation of leadership and members coming soon.',
+    newsKicker:'NEWS',newsTitle:'AfriAI activities and initiatives.',
+    newsText:'Follow conferences, scientific activities, technology projects, partnerships and publications from the initiative.',
+    news1:'Looking back at the first AfriAI conference',news1t:'Photo archive · 2026',
+    news2:'Second AfriAI Conference',news2t:'Scientific gathering · 30 January 2027',
+    news3:'AI training, research and projects',news3t:'Programmes and collaborations in preparation',
+    contactKicker:'CONTACT',contactTitle:'Let’s build useful solutions together.',
+    contactText:'Businesses, institutions, universities, researchers, students and partners: AfriAI welcomes conversations and collaboration.',
+    contactPending:'Official contact details and the contact form will be added once approved by the organisation.',
+    footer:'Artificial intelligence · Research · Innovation · Africa',
+    country:'Democratic Republic of the Congo',language:'FR',more:'Learn more',upcoming:'UPCOMING',archive:'ARCHIVE',
+    alt1:'Speaker presenting at the AfriAI conference',alt2:'Group photograph of AfriAI conference participants',alt3:'Presentation of participation certificates',alt4:'Participants holding their certificates',alt5:'Guest intervention',alt6:'Scientific presentation at the conference',alt7:'Moment from the first AfriAI conference'
   }
 }
 
-let language = 'fr'
+let lang = 'fr'
 const app = document.querySelector('#app')
+const gallery = [
+  ['01-speaker-presentation.jpg','alt1'],['02-conference-team.jpg','alt2'],
+  ['03-participant-certificates.jpg','alt3'],['04-participant-certificates-group.jpg','alt4'],
+  ['05-guest-intervention.jpg','alt5'],['06-conference-presentation.jpg','alt6'],
+  ['07-conference-moment.jpg','alt7']
+]
 
 function render() {
-  const t = copy[language]
-  document.documentElement.lang = language
+  const t = translations[lang]
+  document.documentElement.lang = lang
+  const navIds = ['home','about','domains','events','team','news','contact']
   app.innerHTML = `
     <header class="site-header">
       <a class="brand" href="#home" aria-label="AfriAI home"><span class="brand-mark">A<span>i</span></span><span class="brand-name">Afri<span>AI</span><small>AFRICAN AI INITIATIVE</small></span></a>
       <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#about">${t.navAbout}</a><a href="#mission">${t.navMission}</a><a href="#activities">${t.navPast}</a><a href="#conference">${t.navEvent}</a><a href="#contact" class="nav-contact">${t.navContact}</a>
-        <button class="language-toggle" aria-label="Switch language">${t.switchLang}</button>
+        ${t.nav.map((label,i)=>`<a href="#${navIds[i]}">${label}</a>`).join('')}
+        <button class="language-toggle" aria-label="Switch language">${t.language}</button>
       </nav>
     </header>
-
     <main>
       <section class="hero" id="home">
-        <div class="hero-grid"></div><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-        <div class="hero-content">
+        <div class="hero-grid"></div><div class="hero-content">
           <div class="eyebrow light"><span class="pulse"></span>${t.eyebrow}</div>
-          <h1>${t.heroTitle}</h1>
-          <p class="hero-copy">${t.heroText}</p>
-          <div class="hero-actions"><a class="button button-primary" href="#about">${t.explore}<span>↗</span></a><a class="button button-ghost" href="#conference">${t.nextEvent}<span>→</span></a></div>
-          <div class="hero-location"><span class="location-dot"></span> ${t.location}</div>
+          <h1>${t.heroTitle}</h1><p class="hero-copy">${t.heroText}</p>
+          <div class="hero-actions"><a class="button button-primary" href="#about">${t.primary}<span>↗</span></a><a class="button button-ghost" href="#events">${t.secondary}<span>→</span></a></div>
+          <div class="hero-location"><span class="location-dot"></span>${t.country}</div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-          <div class="core"><span>AI</span><small>AFRICA</small></div>
-          <span class="node node-a">ML</span><span class="node node-b">DATA</span><span class="node node-c">IDEAS</span><span class="node node-d">IMPACT</span>
-          <div class="art-caption"><span class="caption-line"></span><span>LOCAL CHALLENGES<br/>GLOBAL POSSIBILITIES</span></div>
-        </div>
-        <div class="hero-bottom"><span>01 — ${t.navAbout}</span><span>ARTIFICIAL INTELLIGENCE · INNOVATION · IMPACT</span></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core"><span>AI</span><small>AFRICA</small></div><span class="node node-a">ML</span><span class="node node-b">DATA</span><span class="node node-c">IDEAS</span><span class="node node-d">IMPACT</span></div>
+        <div class="hero-bottom"><span>AFRIAI / ${t.country.toUpperCase()}</span><span>ARTIFICIAL INTELLIGENCE · RESEARCH · INNOVATION</span></div>
       </section>
-
       <section class="intro section-wrap" id="about">
-        <div class="section-kicker">${t.aboutLabel}</div>
-        <div class="intro-layout"><h2>${t.aboutTitle}</h2><div class="intro-copy"><p>${t.aboutText}</p><div class="note-line"><span>✳</span>${t.aboutNote}</div></div></div>
-        <div class="stat-row"><div class="stat"><strong>01</strong><span>${t.stat1}</span></div><div class="stat"><strong>02</strong><span>${t.stat2}</span></div><div class="stat"><strong>03</strong><span>${t.stat3}</span></div></div>
+        <div class="section-kicker">${t.aboutKicker}</div><div class="intro-layout"><h2>${t.aboutTitle}</h2><div class="intro-copy"><p>${t.aboutText}</p><div class="note-line"><span>✳</span><strong>${t.visionLabel}</strong><br/>${t.vision}</div></div></div>
       </section>
-
       <section class="mission-section" id="mission"><div class="section-wrap">
-        <div class="section-kicker light-kicker">${t.missionLabel}</div><div class="section-heading light-heading"><h2>${t.missionTitle}</h2><p>${t.missionIntro}</p></div>
-        <div class="pillar-grid">
-          <article class="pillar-card"><div class="pillar-number">01 / MODELS</div><div class="pillar-icon">⌘</div><h3>${t.pillar1Title}</h3><p>${t.pillar1Text}</p><span class="card-arrow">↗</span></article>
-          <article class="pillar-card"><div class="pillar-number">02 / PEOPLE</div><div class="pillar-icon">◎</div><h3>${t.pillar2Title}</h3><p>${t.pillar2Text}</p><span class="card-arrow">↗</span></article>
-          <article class="pillar-card"><div class="pillar-number">03 / PROJECTS</div><div class="pillar-icon">⌁</div><h3>${t.pillar3Title}</h3><p>${t.pillar3Text}</p><span class="card-arrow">↗</span></article>
-        </div>
+        <div class="section-kicker light-kicker">${t.missionLabel}</div><div class="section-heading light-heading"><h2>${t.missionTitle}</h2><p>${t.missionText}</p></div>
+        <div class="pillar-grid"><article class="pillar-card"><div class="pillar-number">01 / MODELS</div><div class="pillar-icon">⌘</div><h3>${t.m1}</h3><p>${t.m1t}</p></article><article class="pillar-card"><div class="pillar-number">02 / PEOPLE</div><div class="pillar-icon">◎</div><h3>${t.m2}</h3><p>${t.m2t}</p></article><article class="pillar-card"><div class="pillar-number">03 / PROJECTS</div><div class="pillar-icon">⌁</div><h3>${t.m3}</h3><p>${t.m3t}</p></article></div>
+        <div class="values-row"><h3>${t.valuesTitle}</h3><div>${t.values.map(v=>`<span>${v}</span>`).join('')}</div></div>
       </div></section>
-
-      <section class="activities section-wrap" id="activities">
-        <div class="section-kicker">${t.activitiesLabel}</div><div class="activities-head"><h2>${t.activitiesTitle}</h2><p>${t.activitiesText}</p></div>
-        <div class="past-feature"><div class="past-visual"><div class="visual-grid"></div><div class="visual-symbol">AI<span>×</span>DRC</div><div class="visual-bottom">AFRIAI / FIRST EDITION / 2026</div></div><div class="past-copy"><div class="tag">${t.pastLabel}</div><h3>${t.pastTitle}</h3><p>${t.pastText}</p><a href="#gallery" class="text-link">${t.galleryTitle} <span>↘</span></a></div></div>
-        <div class="gallery-heading" id="gallery"><div><h3>${t.galleryTitle}</h3><p>${t.galleryHint}</p></div><span class="gallery-count">2026 / ARCHIVE</span></div>
-        <div class="gallery-grid photo-gallery"><figure class="gallery-photo gallery-large"><img src="./images/conference-2026/01-speaker-presentation.jpg" alt="AfriAI conference presentation" loading="lazy"><figcaption>${language === "fr" ? "Présentation à la conférence" : "Conference presentation"}</figcaption></figure><figure class="gallery-photo"><img src="./images/conference-2026/02-conference-team.jpg" alt="AfriAI conference team" loading="lazy"><figcaption>${language === "fr" ? "Équipe de la conférence" : "Conference team"}</figcaption></figure><figure class="gallery-photo"><img src="./images/conference-2026/03-participant-certificates.jpg" alt="Participants receiving certificates" loading="lazy"><figcaption>${language === "fr" ? "Remise des certificats" : "Certificate presentation"}</figcaption></figure><figure class="gallery-photo"><img src="./images/conference-2026/04-participant-certificates-group.jpg" alt="Group photograph with certificate recipients" loading="lazy"><figcaption>${language === "fr" ? "Participants et lauréats" : "Participants and awardees"}</figcaption></figure><figure class="gallery-photo"><img src="./images/conference-2026/05-guest-intervention.jpg" alt="Guest speaker addressing the conference" loading="lazy"><figcaption>${language === "fr" ? "Intervention d’un invité" : "Guest intervention"}</figcaption></figure><figure class="gallery-photo"><img src="./images/conference-2026/06-conference-presentation.jpg" alt="Speaker presenting at the conference" loading="lazy"><figcaption>${language === "fr" ? "Communication" : "Conference talk"}</figcaption></figure><figure class="gallery-photo"><img src="./images/conference-2026/07-conference-moment.jpg" alt="Moment from the first AfriAI conference" loading="lazy"><figcaption>${language === "fr" ? "Temps fort de la première édition" : "A moment from the first edition"}</figcaption></figure></div>
-        <p class="gallery-footnote">${language === "fr" ? "Photographies de la première conférence AfriAI · 2026." : "Photographs from the first AfriAI conference · 2026."}</p>
+      <section class="domains-section section-wrap" id="domains"><div class="section-kicker">${t.domainsKicker}</div><div class="activities-head"><h2>${t.domainsTitle}</h2><p>${t.domainsIntro}</p></div><div class="domains-grid">${t.domains.map((d,i)=>`<article class="domain-card"><span>0${i+1}</span><h3>${d}</h3><p>${t.domainsDesc[i]}</p></article>`).join('')}</div></section>
+      <section class="activities section-wrap" id="events"><div class="section-kicker">${t.eventsKicker}</div><div class="activities-head"><h2>${t.eventsTitle}</h2><p>${t.eventsIntro}</p></div>
+        <div class="past-feature"><div class="past-visual"><div class="visual-grid"></div><div class="visual-symbol">AI<span>×</span>DRC</div><div class="visual-bottom">AFRIAI / FIRST EDITION / 2026</div></div><div class="past-copy"><div class="tag">${t.firstEdition}</div><h3>${t.firstTitle}</h3><p>${t.firstText}</p></div></div>
+        <div class="gallery-heading"><div><h3>${t.galleryTitle}</h3><p>${t.galleryNote}</p></div><span class="gallery-count">2026 / ${t.archive}</span></div>
+        <div class="gallery-grid photo-gallery">${gallery.map(([file,key],i)=>`<figure class="gallery-photo ${i===0?'gallery-large':''}"><img src="./images/conference-2026/${file}" alt="${t[key]}" loading="lazy"><figcaption>${t[key]}</figcaption></figure>`).join('')}</div>
+        <p class="gallery-footnote">${t.galleryNote}</p>
       </section>
-
       <section class="conference-section" id="conference"><div class="section-wrap conference-wrap">
-        <div class="section-kicker light-kicker">${t.eventLabel}</div><div class="conference-top"><div><div class="edition-label">AFRIAI / 2027 — EDITION 02</div><h2>${t.eventTitle}</h2><p>${t.eventText}</p></div><div class="date-stamp"><strong>30</strong><span>JAN<br/>2027</span></div></div>
-        <div class="theme-panel"><span>${t.eventThemeLabel}</span><h3>${t.eventTheme}</h3></div>
-        <div class="event-details"><div><span class="detail-label">${t.dateLabel}</span><strong>${t.dateValue}</strong></div><div><span class="detail-label">${t.timeLabel}</span><strong>${t.timeValue}</strong></div><div><span class="detail-label">${t.venueLabel}</span><strong>${t.venueValue}</strong></div></div>
-        <div class="programme"><div><h3>${t.programmeTitle}</h3><p>${t.programmeText}</p><small>${t.programmeStatus}</small></div><ol><li><span>01</span>${t.programme1}</li><li><span>02</span>${t.programme2}</li><li><span>03</span>${t.programme3}</li></ol></div>
+        <div class="section-kicker light-kicker">${t.secondEdition}</div><div class="conference-top"><div><div class="edition-label">AFRIAI / 2027 — EDITION 02</div><h2>${t.secondTitle}</h2><p>${t.eventIntro}</p></div><div class="date-stamp"><strong>30</strong><span>JAN<br/>2027</span></div></div>
+        <div class="theme-panel"><span>${t.themeLabel}</span><h3>${t.theme}</h3></div>
+        <div class="event-details"><div><span class="detail-label">${t.dateLabel}</span><strong>${t.date}</strong></div><div><span class="detail-label">${t.timeLabel}</span><strong>${t.time}</strong></div><div><span class="detail-label">${t.venueLabel}</span><strong>${t.venue}</strong></div></div>
+        <div class="programme"><div><h3>${t.programmeTitle}</h3><p>${t.programmeIntro}</p><small>${t.pending}</small></div><ol><li><span>01</span>${t.p1}</li><li><span>02</span>${t.p2}</li><li><span>03</span>${t.p3}</li></ol></div>
+        <div class="participation-panel"><h3>${t.participation}</h3><p>${t.participationText}</p></div>
       </div></section>
-
-      <section class="contact-section section-wrap" id="contact"><div class="section-kicker">${t.contactLabel}</div><div class="contact-layout"><h2>${t.contactTitle}</h2><div><p>${t.contactText}</p><span class="button button-dark contact-coming-soon">${t.contactButton}<span>↗</span></span><small class="contact-note">Les coordonnées officielles seront ajoutées prochainement. / Official contact details will be added soon.</small></div></div></section>
+      <section class="team-section section-wrap" id="team"><div class="section-kicker">${t.teamKicker}</div><div class="activities-head"><h2>${t.teamTitle}</h2><p>${t.teamText}</p></div><div class="team-pending">${t.teamPending}</div></section>
+      <section class="news-section section-wrap" id="news"><div class="section-kicker">${t.newsKicker}</div><div class="activities-head"><h2>${t.newsTitle}</h2><p>${t.newsText}</p></div><div class="news-grid"><article><span>2026</span><h3>${t.news1}</h3><p>${t.news1t}</p><a href="#events">↗</a></article><article><span>2027</span><h3>${t.news2}</h3><p>${t.news2t}</p><a href="#conference">↗</a></article><article><span>AFRIAI</span><h3>${t.news3}</h3><p>${t.news3t}</p><a href="#mission">↗</a></article></div></section>
+      <section class="contact-section section-wrap" id="contact"><div class="section-kicker">${t.contactKicker}</div><div class="contact-layout"><h2>${t.contactTitle}</h2><div><p>${t.contactText}</p><div class="contact-pending">${t.contactPending}</div></div></div></section>
     </main>
-    <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">A<span>i</span></span><span class="brand-name">Afri<span>AI</span><small>AFRICAN AI INITIATIVE</small></span></a><p>${t.footerLine}</p><span>© <span id="year"></span> AfriAI. ${t.rights}</span></footer>
+    <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">A<span>i</span></span><span class="brand-name">Afri<span>AI</span><small>AFRICAN AI INITIATIVE</small></span></a><p>${t.footer}</p><span>© ${new Date().getFullYear()} AfriAI. ${lang==='fr'?'Tous droits réservés.':'All rights reserved.'}</span></footer>
   `
-  document.querySelector('#year').textContent = new Date().getFullYear()
-  document.querySelector('.language-toggle').addEventListener('click', () => { language = language === 'fr' ? 'en' : 'fr'; render() })
-  const menu = document.querySelector('.menu-toggle')
-  menu.addEventListener('click', () => {
-    const open = document.querySelector('.nav-links').classList.toggle('nav-open')
-    menu.setAttribute('aria-expanded', String(open))
-  })
-  document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
-    document.querySelector('.nav-links').classList.remove('nav-open')
-    menu.setAttribute('aria-expanded', 'false')
-  }))
+  document.querySelector('.language-toggle').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';render()})
+  const menu=document.querySelector('.menu-toggle')
+  menu.addEventListener('click',()=>{const open=document.querySelector('.nav-links').classList.toggle('nav-open');menu.setAttribute('aria-expanded',String(open))})
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.nav-links').classList.remove('nav-open');menu.setAttribute('aria-expanded','false')}))
 }
 render()
